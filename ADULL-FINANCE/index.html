@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wang Lin: Ancient God Financial Cultivation</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-void: #030206;
+            --primary-crimson: #ff0033;
+            --dark-crimson: #8b0000;
+            --gold-imperial: #ffd700;
+            --purple-slain: #6b00b3;
+            --text-main: #f0f3f8;
+            --text-muted: #9aa4b2;
+            --glass-bg: rgba(10, 6, 14, 0.55);
+            --glass-border: rgba(255, 215, 0, 0.22);
+            --glass-glow: rgba(255, 0, 51, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fullscreen Atmospheric Background */
+        .full-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                linear-gradient(180deg, rgba(3, 2, 6, 0.85) 0%, rgba(20, 0, 5, 0.75) 50%, rgba(3, 2, 6, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920') no-repeat center center/cover;
+            z-index: -3;
+            filter: contrast(130%) brightness(60%) hue-rotate(-10deg);
+        }
+
+        /* Particle Canvas */
+        #qiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ancient God Aura Overlay */
+        .god-aura-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 30%, rgba(255, 0, 51, 0.18) 0%, rgba(107, 0, 179, 0.12) 40%, rgba(0,0,0,0.85) 90%);
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseAura 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseAura {
+            0% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.02); }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+
+        /* Breakthrough Flash Animation */
+        .breakthrough-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.9) 0%, rgba(255, 0, 51, 0.8) 50%, rgba(0, 0, 0, 0.95) 100%);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .breakthrough-flash.active {
+            opacity: 1;
+            pointer-events: auto;
+            animation: flashShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes flashShake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /* Liquid Glass Card Base */
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(200%);
+            -webkit-backdrop-filter: blur(20px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.8),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 15px rgba(255, 0, 51, 0.25);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .liquid-glass::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.12), transparent);
+            transform: skewX(-25deg);
+            transition: 0.75s;
+        }
+
+        .liquid-glass:hover::after {
+            left: 150%;
+        }
+
+        .liquid-glass:hover {
+            border-color: rgba(255, 0, 51, 0.6);
+            box-shadow: 
+                0 15px 40px rgba(255, 0, 51, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Main Layout Container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        /* Header Layout */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255, 0, 51, 0.4);
+        }
+
+        .brand-title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ancient-god-eye {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 0 12px var(--primary-crimson));
+            animation: eyeGlow 3s infinite alternate;
+        }
+
+        @keyframes eyeGlow {
+            0% { filter: drop-shadow(0 0 8px var(--primary-crimson)); transform: scale(0.98); }
+            100% { filter: drop-shadow(0 0 20px var(--gold-imperial)); transform: scale(1.05); }
+        }
+
+        .brand-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--gold-imperial) 50%, var(--primary-crimson) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+        }
+
+        .brand-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Top Summary Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 22px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon-wrap {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .stat-info .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+        }
+
+        .stat-info .value {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 4px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            background: rgba(15, 10, 20, 0.6);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.6), rgba(107, 0, 179, 0.6));
+            border-color: var(--primary-crimson);
+            box-shadow: 0 0 18px rgba(255, 0, 51, 0.5);
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 1024px) {
+            .tab-content.active {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cultivation Realm Status Panel */
+        .realm-status-panel {
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .panel-header-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold-imperial);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Animated Qi Orb */
+        .orb-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .orb-svg {
+            width: 100%;
+            height: 100%;
+            animation: orbRotate 12s linear infinite;
+        }
+
+        @keyframes orbRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .realm-badge-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff3355;
+            text-shadow: 0 0 15px #ff0033, 0 0 30px #8b0000;
+            margin: 10px 0 5px;
+        }
+
+        .realm-stage-subtitle {
+            color: var(--gold-imperial);
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* Qi Energy Bar */
+        .energy-bar-wrap {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--glass-border);
+            height: 22px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .energy-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--dark-crimson), var(--primary-crimson), var(--gold-imperial));
+            box-shadow: 0 0 15px var(--primary-crimson);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .energy-bar-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 5px #000;
+        }
+
+        /* Realm Level Cards List */
+        .realm-levels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .level-card {
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .level-card.active-realm {
+            border-color: var(--primary-crimson);
+            background: rgba(139, 0, 0, 0.3);
+            box-shadow: 0 0 12px rgba(255, 0, 51, 0.4);
+        }
+
+        .level-card .name {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .level-card .req {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        /* Form Styling */
+        .form-card {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(5, 2, 10, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-crimson);
+            box-shadow: 0 0 12px rgba(255, 0, 51, 0.4);
+        }
+
+        .btn-crimson {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--dark-crimson) 0%, var(--primary-crimson) 100%);
+            border: 1px solid var(--gold-imperial);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-crimson:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.9);
+            transform: translateY(-2deg);
+        }
+
+        /* Ancient Treasure Vault */
+        .treasure-vault-panel {
+            padding: 25px;
+            background: radial-gradient(circle at center, rgba(107, 0, 179, 0.25) 0%, rgba(10, 6, 14, 0.6) 80%);
+        }
+
+        .vault-progress-circle {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 15px auto;
+        }
+
+        /* Filters Bar */
+        .filter-controls-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .filter-controls-bar select, .filter-controls-bar input {
+            padding: 8px 14px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        /* Transaction List / Table */
+        .tx-table-container {
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .tx-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .tx-table th {
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--gold-imperial);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .tx-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+        }
+
+        .tx-table tr:hover {
+            background: rgba(255, 0, 51, 0.1);
+        }
+
+        .badge-income {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .badge-expense {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        .btn-delete:hover {
+            color: #ff0000;
+            transform: scale(1.2);
+        }
+
+        /* SVG Calendar Layout */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .cal-head {
+            font-weight: 700;
+            color: var(--gold-imperial);
+            font-size: 0.8rem;
+            padding-bottom: 6px;
+        }
+
+        .cal-day {
+            padding: 10px 4px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            position: relative;
+            min-height: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cal-day.active-tx {
+            border-color: var(--primary-crimson);
+            background: rgba(139, 0, 0, 0.25);
+        }
+
+        .cal-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold-imperial);
+            box-shadow: 0 0 6px var(--gold-imperial);
+        }
+
+        /* Expense Rankings List */
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--primary-crimson);
+        }
+
+        /* Financial Analysis Box */
+        .analysis-box {
+            padding: 18px;
+            background: rgba(107, 0, 179, 0.15);
+            border: 1px dashed var(--gold-imperial);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-crimson);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fullscreen Atmosphere & Effects -->
+    <div class="full-bg"></div>
+    <canvas id="qiCanvas"></canvas>
+    <div class="god-aura-overlay"></div>
+
+    <!-- Realm Breakthrough Flash Layer -->
+    <div class="breakthrough-flash" id="breakthroughOverlay">
+        <h1 style="font-family: 'Cinzel'; font-size: 3rem; color: var(--gold-imperial); text-shadow: 0 0 30px #ff0033;">TERJADI TEROBOSAN ALAM!</h1>
+        <p id="breakthroughText" style="font-size: 1.4rem; color: #fff; margin-top: 15px; letter-spacing: 2px;"></p>
+        <button onclick="closeBreakthrough()" class="btn-crimson" style="width: auto; padding: 12px 30px; margin-top: 30px;">TERIMA KEKUATAN DAOPATH</button>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="app-header liquid-glass">
+            <div class="brand-title-group">
+                <!-- SVG Ancient God Eye -->
+                <svg class="ancient-god-eye" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#ff0033" stroke-width="2" stroke-dasharray="6 4" />
+                    <circle cx="50" cy="50" r="32" fill="none" stroke="#ffd700" stroke-width="1.5" />
+                    <path d="M 10 50 Q 50 15 90 50 Q 50 85 10 50 Z" fill="none" stroke="#ff0033" stroke-width="3" />
+                    <circle cx="50" cy="50" r="12" fill="#8b0000" />
+                    <circle cx="50" cy="50" r="5" fill="#ffd700" />
+                </svg>
+                <div class="brand-text">
+                    <h1>WANG LIN CULTIVATION</h1>
+                    <p>Sistem Keuangan Sembilan Bintang Dewa Kuno</p>
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <span id="currentDateDisplay" style="color: var(--gold-imperial); font-weight: 700; letter-spacing: 1px;"></span>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Sekte Jiutian Jiuling</div>
+            </div>
+        </header>
+
+        <!-- TOP SUMMARY DASHBOARD -->
+        <section class="dashboard-grid">
+            <div class="stat-card liquid-glass">
+                <div class="stat-icon-wrap" style="color: var(--gold-imperial); border-color: var(--gold-imperial);">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="label">Sisa Saldo Batu Roh</div>
+                    <div class="value" id="balanceDisplay">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="stat-card liquid-glass">
+                <div class="stat-icon-wrap" style="color: #4ade80; border-color: #4ade80;">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="label">Total Uang Masuk</div>
+                    <div class="value" style="color: #4ade80;" id="incomeDisplay">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="stat-card liquid-glass">
+                <div class="stat-icon-wrap" style="color: #f87171; border-color: #f87171;">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="label">Total Uang Keluar</div>
+                    <div class="value" style="color: #f87171;" id="expenseDisplay">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="stat-card liquid-glass">
+                <div class="stat-icon-wrap" style="color: #c084fc; border-color: #c084fc;">
+                    <i class="fa-solid fa-vault"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="label">Tabungan Harta Karun</div>
+                    <div class="value" style="color: #c084fc;" id="vaultDisplay">Rp 0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('cultivationTab', this)">
+                <i class="fa-solid fa-khanda"></i> Status Cultivation & Catat
+            </button>
+            <button class="nav-btn" onclick="switchTab('analyticsTab', this)">
+                <i class="fa-solid fa-chart-line"></i> Analisis Qi & Grafik 6 Bulan
+            </button>
+            <button class="nav-btn" onclick="switchTab('vaultTab', this)">
+                <i class="fa-solid fa-gem"></i> Ancient Treasure Vault
+            </button>
+        </nav>
+
+        <!-- TAB 1: CULTIVATION & TRANSACTIONS -->
+        <main class="tab-content active" id="cultivationTab">
+            
+            <!-- LEFT PANEL: STATUS CULTIVATION -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="realm-status-panel liquid-glass">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-fire-flame-curved"></i> Level Cultivation Wang Lin
+                    </div>
+
+                    <!-- ANIMATED ORB SVG -->
+                    <div class="orb-wrapper">
+                        <svg class="orb-svg" viewBox="0 0 100 100">
+                            <defs>
+                                <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffd700" stop-opacity="0.9" />
+                                    <stop offset="60%" stop-color="#ff0033" stop-opacity="0.6" />
+                                    <stop offset="100%" stop-color="#4a00e0" stop-opacity="0.1" />
+                                </radialGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="42" fill="url(#orbGrad)" stroke="#ff0033" stroke-width="1.5" />
+                            <circle cx="50" cy="50" r="35" fill="none" stroke="#ffd700" stroke-width="1" stroke-dasharray="8 4" />
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="4 4" />
+                        </svg>
+                        <i class="fa-solid fa-yin-yang" style="position: absolute; font-size: 2.2rem; color: #fff; filter: drop-shadow(0 0 10px #ff0033);"></i>
+                    </div>
+
+                    <div class="realm-badge-title" id="realmTitleDisplay">🥋 Pemula</div>
+                    <div class="realm-stage-subtitle" id="realmStageDisplay">Kondisi Qi Condensation</div>
+
+                    <!-- ENERGY BAR -->
+                    <div class="energy-bar-wrap">
+                        <div class="energy-bar-fill" id="qiEnergyFill"></div>
+                        <div class="energy-bar-text" id="qiEnergyText">0% Qi Energy</div>
+                    </div>
+
+                    <!-- REALM TIERS -->
+                    <div class="realm-levels-grid">
+                        <div class="level-card" id="tierPemula">
+                            <div class="name">🥋 Pemula</div>
+                            <div class="req">&lt; Rp 1 Juta</div>
+                        </div>
+                        <div class="level-card" id="tierRaja">
+                            <div class="name">👑 Raja</div>
+                            <div class="req">Rp 1M - 10M</div>
+                        </div>
+                        <div class="level-card" id="tierKaisar">
+                            <div class="name">⚔️ Kaisar</div>
+                            <div class="req">Rp 10M - 50M</div>
+                        </div>
+                        <div class="level-card" id="tierDewa">
+                            <div class="name">🌌 Dewa Kuno</div>
+                            <div class="req">&gt; Rp 50 Juta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRANSACTION FORM -->
+                <div class="form-card liquid-glass">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-scroll"></i> Catat Eksekusi Transaksi
+                    </div>
+                    <form id="txForm" onsubmit="addTransaction(event)">
+                        <div class="form-group">
+                            <label>Deskripsi Transaksi</label>
+                            <input type="text" id="txDesc" class="form-control" placeholder="Contoh: Beli Pil Roh, Sitaan Sekte" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis Transaksi</label>
+                            <select id="txType" class="form-control">
+                                <option value="income">Sitaan Uang Masuk (Income)</option>
+                                <option value="expense">Pengeluaran Spirit (Expense)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <input type="text" id="txCategory" class="form-control" placeholder="Contoh: Senjata, Pil, Makanan, Aset" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah Batu Roh (Rp)</label>
+                            <input type="number" id="txAmount" class="form-control" placeholder="0" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal</label>
+                            <input type="date" id="txDate" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn-crimson">
+                            <i class="fa-solid fa-skull"></i> Eksekusi Transaksi
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: TRANSACTION HISTORY -->
+            <div class="liquid-glass" style="padding: 25px; display: flex; flex-direction: column; gap: 15px;">
+                <div class="panel-header-title" style="justify-content: space-between;">
+                    <span><i class="fa-solid fa-list-check"></i> Catatan Kitab Keuangan</span>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);" id="txCountText">0 Transaksi</span>
+                </div>
+
+                <!-- Filter Header -->
+                <div class="filter-controls-bar">
+                    <select id="filterType" onchange="renderApp()">
+                        <option value="all">Semua Jenis</option>
+                        <option value="income">Uang Masuk</option>
+                        <option value="expense">Uang Keluar</option>
+                    </select>
+                    <select id="filterMonth" onchange="renderApp()">
+                        <option value="all">Semua Bulan</option>
+                        <option value="0">Januari</option>
+                        <option value="1">Februari</option>
+                        <option value="2">Maret</option>
+                        <option value="3">April</option>
+                        <option value="4">Mei</option>
+                        <option value="5">Juni</option>
+                        <option value="6">Juli</option>
+                        <option value="7">Agustus</option>
+                        <option value="8">September</option>
+                        <option value="9">Oktober</option>
+                        <option value="10">November</option>
+                        <option value="11">Desember</option>
+                    </select>
+                    <select id="filterYear" onchange="renderApp()">
+                        <!-- Dynamic Years -->
+                    </select>
+                </div>
+
+                <!-- Table -->
+                <div class="tx-table-container">
+                    <table class="tx-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Deskripsi</th>
+                                <th>Kategori</th>
+                                <th>Tipe</th>
+                                <th>Nominal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txTableBody">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 2: ANALYTICS & CALENDAR -->
+        <main class="tab-content" id="analyticsTab">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Chart Card -->
+                <div class="liquid-glass" style="padding: 25px;">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-chart-column"></i> Tren Keuangan 6 Bulan Terakhir
+                    </div>
+                    <div style="position: relative; height: 280px;">
+                        <canvas id="sixMonthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Financial Health Analysis -->
+                <div class="liquid-glass" style="padding: 25px;">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-eye"></i> Analisis Kondisi Qi Keuangan
+                    </div>
+                    <div class="analysis-box" id="analysisText">
+                        Memuat analisis spiritual keuangan Wang Lin...
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Expense Ranking -->
+                <div class="liquid-glass" style="padding: 25px;">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-crown"></i> Ranking Pemborosan Sumber Daya
+                    </div>
+                    <div id="expenseRankingList">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+
+                <!-- Dynamic Calendar -->
+                <div class="liquid-glass" style="padding: 25px;">
+                    <div class="panel-header-title">
+                        <i class="fa-solid fa-calendar-days"></i> Kalender Aktivitas Transaksi
+                    </div>
+                    <div id="calendarContainer">
+                        <!-- Dynamic Calendar -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 3: ANCIENT TREASURE VAULT -->
+        <main class="tab-content" id="vaultTab" style="grid-template-columns: 1fr;">
+            <div class="liquid-glass treasure-vault-panel" style="max-width: 800px; margin: 0 auto; width: 100%; text-align: center;">
+                <div class="panel-header-title" style="justify-content: center; font-size: 1.5rem;">
+                    <i class="fa-solid fa-box-open"></i> Ancient Treasure Vault (Gudang Harta Karun)
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Simpan Batu Roh ke dalam Vault. Saat mencapai Target, Harta Karun Sempurna akan Terbentuk dan Vault akan otomatis Di-Reset!</p>
+
+                <div class="vault-progress-circle">
+                    <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
+                        <circle id="vaultProgressCircle" cx="50" cy="50" r="42" fill="none" stroke="url(#vaultGrad)" stroke-width="8" stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round" style="transition: stroke-dashoffset 0.8s ease;" />
+                        <defs>
+                            <linearGradient id="vaultGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffd700" />
+                                <stop offset="100%" stop-color="#c084fc" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                        <div id="vaultPercentText" style="font-family: 'Cinzel'; font-size: 1.5rem; font-weight: 800; color: var(--gold-imperial);">0%</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted);">PROGRESS</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 30px; margin: 20px 0;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Tersimpan</div>
+                        <div style="font-family: 'Cinzel'; font-size: 1.3rem; color: #fff;" id="vaultCurrentText">Rp 0</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Target Vault</div>
+                        <div style="font-family: 'Cinzel'; font-size: 1.3rem; color: var(--gold-imperial);" id="vaultTargetText">Rp 5.000.000</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; max-width: 500px; margin: 0 auto 20px;">
+                    <input type="number" id="vaultDepositInput" class="form-control" placeholder="Nominal Tabungan (Rp)" min="1">
+                    <button onclick="depositToVault()" class="btn-crimson" style="width: 200px;">
+                        <i class="fa-solid fa-plus"></i> Tabung
+                    </button>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <button onclick="setVaultTargetPrompt()" style="background: none; border: 1px underline var(--gold-imperial); color: var(--gold-imperial); cursor: pointer; font-size: 0.9rem;">
+                        <i class="fa-solid fa-pen-to-square"></i> Ubah Target Vault
+                    </button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        /* APP STATE MANAGEMENT WITH LOCALSTORAGE */
+        const STORAGE_KEY = 'wanglin_cultivation_finance_v2';
+
+        let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            transactions: [
+                { id: 1, desc: 'Sitaan Sekte Zhao', amount: 15000000, type: 'income', category: 'Aset Sekte', date: '2026-08-01' },
+                { id: 2, desc: 'Beli Pil Pemurni Jiwa', amount: 3500000, type: 'expense', category: 'Pil Spirit', date: '2026-08-15' }
+            ],
+            vault: {
+                current: 0,
+                target: 10000000
+            },
+            lastRealmTier: null
+        };
+
+        let chartInstance = null;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            initYearFilter();
+            initQiCanvas();
+            document.getElementById('txDate').valueAsDate = new Date();
+            document.getElementById('currentDateDisplay').innerText = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            renderApp();
+        });
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+
+        // Navigation Tabs Switcher
+        function switchTab(tabId, btnEl) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnEl.classList.add('active');
+
+            if (tabId === 'analyticsTab') {
+                renderSixMonthChart();
+            }
+        }
+
+        // Initialize Year Filter Options
+        function initYearFilter() {
+            const yearSelect = document.getElementById('filterYear');
+            const currentYear = new Date().getFullYear();
+            yearSelect.innerHTML = `<option value="all">Semua Tahun</option>`;
+            for (let y = currentYear; y >= currentYear - 3; y--) {
+                yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+            }
+        }
+
+        // Add Transaction
+        function addTransaction(e) {
+            e.preventDefault();
+            const desc = document.getElementById('txDesc').value.trim();
+            const type = document.getElementById('txType').value;
+            const category = document.getElementById('txCategory').value.trim();
+            const amount = parseFloat(document.getElementById('txAmount').value);
+            const date = document.getElementById('txDate').value;
+
+            if (!desc || !category || isNaN(amount) || !date) return;
+
+            const newTx = {
+                id: Date.now(),
+                desc,
+                type,
+                category,
+                amount,
+                date
+            };
+
+            appData.transactions.unshift(newTx);
+            saveData();
+            document.getElementById('txForm').reset();
+            document.getElementById('txDate').valueAsDate = new Date();
+            renderApp();
+        }
+
+        // Delete Transaction
+        function deleteTransaction(id) {
+            if (confirm('Apakah Anda yakin ingin memusnahkan catatan transaksi ini?')) {
+                appData.transactions = appData.transactions.filter(t => t.id !== id);
+                saveData();
+                renderApp();
+            }
+        }
+
+        // Render App Components
+        function renderApp() {
+            const filteredTx = getFilteredTransactions();
+
+            // Calculate Totals
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            appData.transactions.forEach(t => {
+                if (t.type === 'income') totalIncome += t.amount;
+                else if (t.type === 'expense') totalExpense += t.amount;
+            });
+
+            const balance = totalIncome - totalExpense;
+
+            // Render Summary Cards
+            document.getElementById('balanceDisplay').innerText = `Rp ${balance.toLocaleString('id-ID')}`;
+            document.getElementById('incomeDisplay').innerText = `Rp ${totalIncome.toLocaleString('id-ID')}`;
+            document.getElementById('expenseDisplay').innerText = `Rp ${totalExpense.toLocaleString('id-ID')}`;
+            document.getElementById('vaultDisplay').innerText = `Rp ${appData.vault.current.toLocaleString('id-ID')}`;
+
+            // Render Cultivation Level & Check Breakthrough
+            updateCultivationRealm(balance);
+
+            // Render History Table
+            renderTxTable(filteredTx);
+
+            // Render Expense Ranking
+            renderExpenseRanking(filteredTx);
+
+            // Render Calendar
+            renderCalendar(filteredTx);
+
+            // Render Financial Analysis
+            renderFinancialAnalysis(totalIncome, totalExpense, balance);
+
+            // Render Vault Progress
+            renderVault();
+
+            if (document.getElementById('analyticsTab').classList.contains('active')) {
+                renderSixMonthChart();
+            }
+        }
+
+        // Filter Logic
+        function getFilteredTransactions() {
+            const type = document.getElementById('filterType').value;
+            const month = document.getElementById('filterMonth').value;
+            const year = document.getElementById('filterYear').value;
+
+            return appData.transactions.filter(t => {
+                const d = new Date(t.date);
+                const matchType = (type === 'all' || t.type === type);
+                const matchMonth = (month === 'all' || d.getMonth().toString() === month);
+                const matchYear = (year === 'all' || d.getFullYear().toString() === year);
+                return matchType && matchMonth && matchYear;
+            });
+        }
+
+        // Cultivation Realm Logic (Pemula -> Raja -> Kaisar -> Dewa Kuno)
+        function updateCultivationRealm(balance) {
+            let realmTitle = "🥋 Pemula";
+            let realmStage = "Qi Condensation";
+            let percent = 0;
+            let currentTierId = "tierPemula";
+
+            if (balance >= 50000000) {
+                realmTitle = "🌌 Dewa Kuno";
+                realmStage = "Ancient God 8-Stars Realm";
+                percent = 100;
+                currentTierId = "tierDewa";
+            } else if (balance >= 10000000) {
+                realmTitle = "⚔️ Kaisar";
+                realmStage = "Soul Transformation Realm";
+                percent = Math.min(100, Math.floor(((balance - 10000000) / 40000000) * 100));
+                currentTierId = "tierKaisar";
+            } else if (balance >= 1000000) {
+                realmTitle = "👑 Raja";
+                realmStage = "Nascent Soul Realm";
+                percent = Math.min(100, Math.floor(((balance - 1000000) / 9000000) * 100));
+                currentTierId = "tierRaja";
+            } else {
+                realmTitle = "🥋 Pemula";
+                realmStage = "Qi Condensation Realm";
+                percent = Math.max(0, Math.min(100, Math.floor((balance / 1000000) * 100)));
+                currentTierId = "tierPemula";
+            }
+
+            document.getElementById('realmTitleDisplay').innerText = realmTitle;
+            document.getElementById('realmStageDisplay').innerText = realmStage;
+            document.getElementById('qiEnergyFill').style.width = `${percent}%`;
+            document.getElementById('qiEnergyText').innerText = `${percent}% Qi Energy`;
+
+            // Active Tier Highlight
+            document.querySelectorAll('.level-card').forEach(el => el.classList.remove('active-realm'));
+            document.getElementById(currentTierId).classList.add('active-realm');
+
+            // Breakthrough Trigger Logic
+            if (appData.lastRealmTier && appData.lastRealmTier !== currentTierId) {
+                triggerBreakthrough(realmTitle, realmStage);
+            }
+            appData.lastRealmTier = currentTierId;
+            saveData();
+        }
+
+        function triggerBreakthrough(title, stage) {
+            const overlay = document.getElementById('breakthroughOverlay');
+            document.getElementById('breakthroughText').innerText = `Anda Telah Menembus Ke Realm: ${title} (${stage})!`;
+            overlay.classList.add('active');
+        }
+
+        function closeBreakthrough() {
+            document.getElementById('breakthroughOverlay').classList.remove('active');
+        }
+
+        // Render History Table
+        function renderTxTable(transactions) {
+            const tbody = document.getElementById('txTableBody');
+            document.getElementById('txCountText').innerText = `${transactions.length} Transaksi`;
+
+            if (transactions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">Belum ada catatan transaksi spiritual.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = transactions.map(t => `
+                <tr>
+                    <td>${new Date(t.date).toLocaleDateString('id-ID')}</td>
+                    <td style="font-weight: 700;">${t.desc}</td>
+                    <td><span style="background: rgba(255,255,255,0.08); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">${t.category}</span></td>
+                    <td>
+                        <span class="${t.type === 'income' ? 'badge-income' : 'badge-expense'}">
+                            ${t.type === 'income' ? 'MASUK' : 'KELUAR'}
+                        </span>
+                    </td>
+                    <td style="font-family: 'Cinzel'; font-weight: 700; color: ${t.type === 'income' ? '#4ade80' : '#f87171'};">
+                        Rp ${t.amount.toLocaleString('id-ID')}
+                    </td>
+                    <td>
+                        <button class="btn-delete" onclick="deleteTransaction(${t.id})">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render Expense Ranking
+        function renderExpenseRanking(transactions) {
+            const expenses = transactions.filter(t => t.type === 'expense');
+            const categoryMap = {};
+
+            expenses.forEach(t => {
+                categoryMap[t.category] = (categoryMap[t.category] || 0) + t.amount;
+            });
+
+            const sorted = Object.entries(categoryMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const container = document.getElementById('expenseRankingList');
+
+            if (sorted.length === 0) {
+                container.innerHTML = `<div style="font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 20px;">Tidak ada data pemborosan sumber daya.</div>`;
+                return;
+            }
+
+            container.innerHTML = sorted.map(([cat, amount], idx) => `
+                <div class="ranking-item">
+                    <div>
+                        <span style="color: var(--gold-imperial); font-weight: 700; margin-right: 8px;">#${idx + 1}</span>
+                        <span>${cat}</span>
+                    </div>
+                    <span style="font-family: 'Cinzel'; font-weight: 700; color: #f87171;">
+                        Rp ${amount.toLocaleString('id-ID')}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Render Calendar
+        function renderCalendar(transactions) {
+            const container = document.getElementById('calendarContainer');
+            const now = new Date();
+            const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+            const datesWithTx = {};
+            transactions.forEach(t => {
+                const d = new Date(t.date);
+                if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
+                    const day = d.getDate();
+                    datesWithTx[day] = true;
+                }
+            });
+
+            let calHtml = `
+                <div class="calendar-grid">
+                    <div class="cal-head">Min</div>
+                    <div class="cal-head">Sen</div>
+                    <div class="cal-head">Sel</div>
+                    <div class="cal-head">Rab</div>
+                    <div class="cal-head">Kam</div>
+                    <div class="cal-head">Jum</div>
+                    <div class="cal-head">Sab</div>
+            `;
+
+            for (let i = 1; i <= daysInMonth; i++) {
+                const hasTx = datesWithTx[i];
+                calHtml += `
+                    <div class="cal-day ${hasTx ? 'active-tx' : ''}">
+                        <span>${i}</span>
+                        ${hasTx ? '<div class="cal-dot"></div>' : ''}
+                    </div>
+                `;
+            }
+
+            calHtml += `</div>`;
+            container.innerHTML = calHtml;
+        }
+
+        // Render Financial Health Analysis
+        function renderFinancialAnalysis(income, expense, balance) {
+            const box = document.getElementById('analysisText');
+            if (income === 0 && expense === 0) {
+                box.innerText = "Belum ada fondasi Qi keuangan yang tercatat. Segera masukkan transaksi pertama Anda.";
+                return;
+            }
+
+            const savingsRate = income > 0 ? ((income - expense) / income) * 100 : 0;
+
+            if (savingsRate >= 50) {
+                box.innerHTML = `🔥 <strong style="color: var(--gold-imperial);">Aura Keuangan Sangat Perkasa!</strong> Rasio Simpanan Qi Anda sebesar <strong>${savingsRate.toFixed(1)}%</strong>. Fondasi Dao Anda setinggi Gunung Jiutian. Lanjutkan pengumpulan Batu Roh untuk menembus Realm Dewa Kuno!`;
+            } else if (savingsRate >= 20) {
+                box.innerHTML = `⚡ <strong style="color: #4ade80;">Kondisi Keuangan Stabil.</strong> Rasio Simpanan Qi Anda berada di tingkat <strong>${savingsRate.toFixed(1)}%</strong>. Waspadai pemborosan pil spirit yang tidak diperlukan agar fondasi tidak goyah.`;
+            } else {
+                box.innerHTML = `🩸 <strong style="color: #f87171;">Bahaya Penyimpangan Qi Keuangan!</strong> Pengeluaran Anda hampir menghabiskan seluruh Uang Masuk (Simpanan Qi tinggal <strong>${savingsRate.toFixed(1)}%</strong>). Kurangi pemborosan atau aura keuangan Anda akan hancur!`;
+            }
+        }
+
+        // Vault Deposit & Target Logic
+        function renderVault() {
+            document.getElementById('vaultCurrentText').innerText = `Rp ${appData.vault.current.toLocaleString('id-ID')}`;
+            document.getElementById('vaultTargetText').innerText = `Rp ${appData.vault.target.toLocaleString('id-ID')}`;
+
+            const percent = Math.min(100, Math.floor((appData.vault.current / appData.vault.target) * 100));
+            document.getElementById('vaultPercentText').innerText = `${percent}%`;
+
+            // SVG Circle Progress (Stroke Offset 264)
+            const circle = document.getElementById('vaultProgressCircle');
+            const offset = 264 - (264 * percent / 100);
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function depositToVault() {
+            const input = document.getElementById('vaultDepositInput');
+            const amount = parseFloat(input.value);
+
+            if (isNaN(amount) || amount <= 0) return;
+
+            appData.vault.current += amount;
+
+            // Auto Reset Trigger when Target Reached
+            if (appData.vault.current >= appData.vault.target) {
+                alert(`🔮 HARTA KARUN ANCIENT GOD TERBENTUK!\n\nTarget Batu Roh (Rp ${appData.vault.target.toLocaleString('id-ID')}) telah tercapai! Vault secara otomatis di-reset untuk pemurnian berikutnya.`);
+                appData.vault.current = 0;
+            }
+
+            saveData();
+            input.value = '';
+            renderApp();
+        }
+
+        function setVaultTargetPrompt() {
+            const newTarget = prompt("Masukkan Target Batu Roh Baru untuk Ancient Vault:", appData.vault.target);
+            if (newTarget !== null) {
+                const parsed = parseFloat(newTarget);
+                if (!isNaN(parsed) && parsed > 0) {
+                    appData.vault.target = parsed;
+                    saveData();
+                    renderApp();
+                }
+            }
+        }
+
+        // Render 6 Month Trend Chart
+        function renderSixMonthChart() {
+            const ctx = document.getElementById('sixMonthChart').getContext('2d');
+            const months = [];
+            const incomeData = [];
+            const expenseData = [];
+
+            const now = new Date();
+            for (let i = 5; i >= 0; i--) {
+                const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                months.push(d.toLocaleDateString('id-ID', { month: 'short' }));
+
+                let inc = 0;
+                let exp = 0;
+                appData.transactions.forEach(t => {
+                    const td = new Date(t.date);
+                    if (td.getMonth() === d.getMonth() && td.getFullYear() === d.getFullYear()) {
+                        if (t.type === 'income') inc += t.amount;
+                        else if (t.type === 'expense') exp += t.amount;
+                    }
+                });
+
+                incomeData.push(inc);
+                expenseData.push(exp);
+            }
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: months,
+                    datasets: [
+                        {
+                            label: 'Sitaan Masuk',
+                            data: incomeData,
+                            backgroundColor: 'rgba(74, 222, 128, 0.6)',
+                            borderColor: '#4ade80',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Pengeluaran',
+                            data: expenseData,
+                            backgroundColor: 'rgba(248, 113, 113, 0.6)',
+                            borderColor: '#f87171',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#f0f3f8' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#9aa4b2' }, grid: { display: false } },
+                        y: { ticks: { color: '#9aa4b2' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        }
+
+        // Animated Particle Qi Background Canvas
+        function initQiCanvas() {
+            const canvas = document.getElementById('qiCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = [];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.5 + 0.5,
+                    color: Math.random() > 0.5 ? 'rgba(255, 0, 51, ' : 'rgba(255, 215, 0, ',
+                    alpha: Math.random() * 0.7 + 0.2,
+                    speedY: -(Math.random() * 0.8 + 0.2),
+                    speedX: (Math.random() - 0.5) * 0.5
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.x < 0 || p.x > canvas.width) p.x = Math.random() * canvas.width;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color + '1)';
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
+```eof
+
+Your Wang Lin Financial Cultivation Web Application code is ready! Feel free to copy and open it directly in Visual Studio Code using Live Server or double-clicking the file in your browser to experience the full Xianxia atmosphere. Let me know if you'd like to adjust any details!
